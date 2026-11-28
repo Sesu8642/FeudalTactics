@@ -5,18 +5,18 @@ import de.sesu8642.feudaltactics.lib.gamestate.Player;
 import de.sesu8642.feudaltactics.lib.ingame.botai.Intelligence;
 import org.junit.jupiter.api.Test;
 
-class WinInNRoundsAchievementTest extends AbstractAchievementTest<WinInNRoundsAchievement> {
+class WinVeryHardGameInNRoundsAchievementTest extends AbstractAchievementTest<WinVeryHardGameInNRoundsAchievement> {
 
     private static final int ROUND_LIMIT = 16;
 
     @Override
-    protected WinInNRoundsAchievement createAchievement() {
-        return new WinInNRoundsAchievement(ROUND_LIMIT);
+    protected WinVeryHardGameInNRoundsAchievement createAchievement() {
+        return new WinVeryHardGameInNRoundsAchievement(ROUND_LIMIT);
     }
 
     @Override
-    protected WinInNRoundsAchievement createAchievementWithDifferentParams() {
-        return new WinInNRoundsAchievement(14);
+    protected WinVeryHardGameInNRoundsAchievement createAchievementWithDifferentParams() {
+        return new WinVeryHardGameInNRoundsAchievement(14);
     }
 
     @Test
@@ -34,12 +34,6 @@ class WinInNRoundsAchievementTest extends AbstractAchievementTest<WinInNRoundsAc
     @Test
     void wrongAiLevel_doesNotUnlock() {
         achievement.onGameExited(localPlayerWinEventWithPrefs(Intelligence.LEVEL_3, MapSizes.LARGE, 10));
-        verifyNoProgress();
-    }
-
-    @Test
-    void mapTooSmall_doesNotUnlock() {
-        achievement.onGameExited(localPlayerWinEventWithPrefs(Intelligence.LEVEL_4, MapSizes.SMALL, 10));
         verifyNoProgress();
     }
 

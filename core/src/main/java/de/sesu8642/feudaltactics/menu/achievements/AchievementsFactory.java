@@ -28,10 +28,11 @@ public final class AchievementsFactory {
         list.add(new WinNGamesAchievement(10));
         // Charlemagne won many battles
         list.add(new WinNGamesAchievement(50).setHistoricConnection(HistoricPersonOrEvent.CHARLEMAGNE));
-        list.add(new WinInNRoundsAchievement(18));
-        list.add(new WinInNRoundsAchievement(14));
+        list.add(new WinVeryHardGameInNRoundsAchievement(18));
+        list.add(new WinVeryHardGameInNRoundsAchievement(14));
         // Jeanne d'Arc won battles when she was very young
-        list.add(new WinInNRoundsAchievement(12).setHistoricConnection(HistoricPersonOrEvent.JEANNE_DARC));
+        list.add(new WinVeryHardGameInNRoundsAchievement(12).setHistoricConnection(HistoricPersonOrEvent.JEANNE_DARC));
+        list.add(new WinVeryHardGameInNRoundsAchievement(7).setHistoricConnection(HistoricPersonOrEvent.EDDDDD5));
         list.add(new PlayMoreThanNRoundsAchievement(30).setHistoricConnection(HistoricPersonOrEvent.THIRTY_YEARS_WAR));
         // The Hundred Years' War lasted very long obviously
         list.add(new PlayMoreThanNRoundsAchievement(50).setHistoricConnection(HistoricPersonOrEvent.HUNDRED_YEARS_WAR));
