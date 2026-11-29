@@ -3,7 +3,7 @@ buildscript {
     gradlePluginPortal()
   }
   dependencies {
-    classpath "io.github.fourlastor:construo:1.7.1"
+    classpath "io.github.fourlastor:construo:2.3.0"
     if (enableGraalNative == 'true') {
       classpath "org.graalvm.buildtools.native:org.graalvm.buildtools.native.gradle.plugin:0.9.28"
     }
@@ -18,8 +18,8 @@ apply plugin: 'io.github.fourlastor.construo'
 import io.github.fourlastor.construo.Target
 
 sourceSets.main.resources.srcDirs += [rootProject.file('assets').path]
-mainClassName = 'de.sesu8642.feudaltactics.lwjgl3.Lwjgl3Launcher'
-application.setMainClass(mainClassName)
+application.mainClass = 'de.sesu8642.feudaltactics.lwjgl3.Lwjgl3Launcher'
+application.applicationName = appName
 eclipse.project.name = appName + '-lwjgl3'
 java.sourceCompatibility = 8
 java.targetCompatibility = 8
@@ -37,24 +37,54 @@ dependencies {
     implementation "io.github.berstanio:gdx-svmhelper-backend-lwjgl3:$graalHelperVersion"
     implementation "io.github.berstanio:gdx-svmhelper-extension-freetype:$graalHelperVersion"
 
+
+  }
+  // Forces LWJGL3 to use at least $lwjgl3Version, currently 3.4.3, to avoid warnings on Java 25 and up.
+  constraints{
+    implementation("org.lwjgl:lwjgl:$lwjgl3Version")
+    implementation("org.lwjgl:lwjgl-glfw:$lwjgl3Version")
+    implementation("org.lwjgl:lwjgl-jemalloc:$lwjgl3Version")
+    implementation("org.lwjgl:lwjgl-openal:$lwjgl3Version")
+    implementation("org.lwjgl:lwjgl-opengl:$lwjgl3Version")
+    implementation("org.lwjgl:lwjgl-stb:$lwjgl3Version")
   }
 }
 
-def os = System.properties['os.name'].toLowerCase()
+def os = System.properties['os.name'].toLowerCase(Locale.ROOT)
 
 run {
   workingDir = rootProject.file('assets').path
 // You can uncomment the next line if your IDE claims a build failure even when the app closed properly.
   //setIgnoreExitValue(true)
-
+// The next two jvmArgs additions help LWJGL3 on JDK 24 and higher.
+// They only are valid when running with a non-JDK-8 version, but Gradle needs 17 at this point...
+// We still restrict the version for good measure.
+  if (JavaVersion.current().isJava9Compatible()) {
+    jvmArgs += "--enable-native-access=ALL-UNNAMED"
+    jvmArgs += "--add-exports=java.base/jdk.internal.misc=ALL-UNNAMED"
+  }
+// JDK 22 and later start allowing, to prepare for forcing, restrictions on sun.misc.Unsafe usage.
+// We are restricting Unsafe because with LWJGL 3.4.3, we can without issues, and because it will eventually be required.
+  if (JavaVersion.current().isCompatibleWith(JavaVersion.VERSION_22)) {
+    jvmArgs += ["--sun-misc-unsafe-memory-access=deny"]
+  }
+// On macOS, we need to set this for the run task to allow debugging in IDEA or AS to work.
   if (os.contains('mac')) jvmArgs += "-XstartOnFirstThread"
+}
+
+// These two blocks duplicate the settings for the run task, but should apply to the built JAR.
+if (JavaVersion.current().isJava9Compatible()) {
+  application.applicationDefaultJvmArgs += ["--enable-native-access=ALL-UNNAMED", "--add-exports=java.base/jdk.internal.misc=ALL-UNNAMED"]
+}
+if (JavaVersion.current().isCompatibleWith(JavaVersion.VERSION_22)) {
+  application.applicationDefaultJvmArgs += ["--sun-misc-unsafe-memory-access=deny"]
 }
 
 jar {
 // sets the name of the .jar file this produces to the name of the game or app, with the version after.
   archiveFileName.set("${appName}-${projectVersion}.jar")
 // the duplicatesStrategy matters starting in Gradle 7.0; this setting works.
-  duplicatesStrategy(DuplicatesStrategy.EXCLUDE)
+  duplicatesStrategy = DuplicatesStrategy.EXCLUDE
   dependsOn configurations.runtimeClasspath
   from { configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) } }
 // these "exclude" lines remove some unnecessary duplicate files in the output JAR.
@@ -62,9 +92,12 @@ jar {
   dependencies {
     exclude('META-INF/INDEX.LIST', 'META-INF/maven/**')
   }
-// setting the manifest makes the JAR runnable.
+// Setting the manifest makes the JAR runnable.
+// Enabling native access helps avoid a warning when Java 24 or later runs the JAR.
+// Setting Multi-Release to true allows LWJGL3 to use different classes on recent Java versions.
+// This setting for Add-Exports ensures a warning on recent JDKs is avoided by LWJGL 3.4.2 and later.
   manifest {
-    attributes 'Main-Class': project.mainClassName
+    attributes 'Main-Class': application.mainClass, 'Enable-Native-Access': 'ALL-UNNAMED', 'Multi-Release': 'true', 'Add-Exports': 'java.base/jdk.internal.misc'
   }
 // this last step may help on some OSes that need extra instruction to make runnable JARs.
   doLast {
@@ -163,6 +196,67 @@ construo {
 
 }
 
+construo {
+  // name of the executable
+  name.set(appName)
+  // human-readable name, used for example in the `.app` name for macOS
+  humanName.set(appName)
+  jlink {
+    guessModulesFromJar.set(false)
+    // You may need to add more modules, as needed.
+    // !!! contains custom Feudal Tactics additions
+    modules.addAll("java.base", "java.management", "java.desktop", "jdk.unsupported", "jdk.unsupported", "java.logging", "java.desktop")
+  }
+
+  targets.configure {
+    register("linuxX64", Target.Linux) {
+      architecture.set(Target.Architecture.X86_64)
+// You can use the JetBrains Runtime SDK for Java 25 if you need newer language features or better Wayland support.
+// This needs you to build using Java 25 as the JDK Gradle uses.
+//      jdkUrl.set("https://cache-redirector.jetbrains.com/intellij-jbr/jbrsdk-25.0.5.1-linux-x64-b635.102.tar.gz")
+// Or, if you are using Java 21 to build, you can use a standard Adoptium Java 21 JDK instead.
+      jdkUrl.set("https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz")
+      // Linux does not currently have a way to set the icon on the executable
+    }
+    register("macM1", Target.MacOs) {
+      architecture.set(Target.Architecture.AARCH64)
+// You can use the JetBrains Runtime SDK for Java 25 if you need newer language features.
+// This needs you to build using Java 25 as the JDK Gradle uses.
+//      jdkUrl.set("https://cache-redirector.jetbrains.com/intellij-jbr/jbrsdk-25.0.5.1-osx-aarch64-b635.102.tar.gz")
+// Or, if you are using Java 21 to build, you can use a standard Adoptium Java 21 JDK instead.
+      jdkUrl.set("https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_aarch64_mac_hotspot_21.0.13.1_2.tar.gz")
+      // macOS needs an identifier
+      identifier.set("de.sesu8642.feudaltactics." + appName)
+      // Optional: icon for macOS, as an ICNS file
+      macIcon.set(project.file("icons/logo.icns"))
+    }
+    register("macX64", Target.MacOs) {
+      architecture.set(Target.Architecture.X86_64)
+// You can use the JetBrains Runtime SDK for Java 25 if you need newer language features.
+// This needs you to build using Java 25 as the JDK Gradle uses.
+//      jdkUrl.set("https://cache-redirector.jetbrains.com/intellij-jbr/jbrsdk-25.0.5.1-osx-x64-b635.102.tar.gz")
+// Or, if you are using Java 21 to build, you can use a standard Adoptium Java 21 JDK instead.
+      jdkUrl.set("https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_mac_hotspot_21.0.13.1_2.tar.gz")
+      // macOS needs an identifier
+      identifier.set("de.sesu8642.feudaltactics." + appName)
+      // Optional: icon for macOS, as an ICNS file
+      macIcon.set(project.file("icons/logo.icns"))
+    }
+    register("winX64", Target.Windows) {
+      architecture.set(Target.Architecture.X86_64)
+      // Optional: icon for Windows, as a PNG
+      icon.set(project.file("icons/logo.png"))
+// You can use the JetBrains Runtime SDK for Java 25 if you need newer language features.
+// This needs you to build using Java 25 as the JDK Gradle uses.
+//      jdkUrl.set("https://cache-redirector.jetbrains.com/intellij-jbr/jbrsdk-25.0.5.1-windows-x64-b635.102.zip")
+// Or, if you are using Java 21 to build, you can use a standard Adoptium Java 21 JDK instead.
+      jdkUrl.set("https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_windows_hotspot_21.0.13.1_2.zip")
+// Uncomment the next line to show a console when the game runs, to print messages.
+      //useConsole.set(true)
+    }
+  }
+}
+
 // Equivalent to the jar task; here for compatibility with gdx-setup.
 tasks.register('dist') {
   dependsOn 'jar'
@@ -184,6 +278,18 @@ distributions {
 
 startScripts.dependsOn(':lwjgl3:jar')
 startScripts.classpath = project.tasks.jar.outputs.files
+
+// Helps if debugging on Linux with an Nvidia GPU.
+// This means StartupHelper won't try to restart the JVM, which can prevent debugging.
+// This only applies to Gradle tasks, not main methods debugged when launching a main() method directly.
+// As a more general solution, set the environment variable __GL_THREADED_OPTIMIZATIONS to 0 globally, on Linux
+// machines with Nvidia GPUs where you need to debug LWJGL3 apps and games.
+// You can also set __GL_THREADED_OPTIMIZATIONS to 0 in run configurations, which you would need per main() method.
+// StartupHelper will still restart the JVM to set this environment variable when run as a distributable JAR, which is
+// a good thing for end users. They won't need to ever set the debug-specific environment variable.
+tasks.withType(JavaExec.class).configureEach {
+  environment("__GL_THREADED_OPTIMIZATIONS", 0)
+}
 
 if (enableGraalNative == 'true') {
   apply from: file("nativeimage.gradle")

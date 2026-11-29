@@ -8,8 +8,8 @@ apply plugin: 'com.android.application'
 
 
 android {
-  namespace "de.sesu8642.feudaltactics"
-  compileSdk 35
+  namespace = "de.sesu8642.feudaltactics"
+  compileSdk 36
   sourceSets {
     main {
       manifest.srcFile 'AndroidManifest.xml'
@@ -39,13 +39,13 @@ android {
   compileOptions {
     sourceCompatibility "8"
     targetCompatibility "8"
-    coreLibraryDesugaringEnabled true
+    coreLibraryDesugaringEnabled = true
   }
   buildTypes {
     release {
       // disabled because it causes the release build to have a black screen only and it doesnt even reduce the size much
       minifyEnabled false
-      proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+      proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), 'proguard-rules.pro'
     }
   }
 }

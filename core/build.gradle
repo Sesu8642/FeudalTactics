@@ -48,6 +48,10 @@ dependencies {
   testImplementation "org.mockito:mockito-junit-jupiter:$mockitoVersion"
 }
 
+jar {
+  duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
 test {
   useJUnitPlatform()
 }
@@ -75,7 +79,7 @@ sourceSets.main.resources.srcDirs += resources_dest_path
 processResources {
   from sourceSets.main.resources.srcDirs
   filter(ReplaceTokens, tokens: [version: "$projectVersion".toString()])
-  duplicatesStrategy = "exclude"
+  duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }
 
 // build full changelog
