@@ -30,13 +30,9 @@ import java.util.List;
 @Singleton
 public class MainMenuStage extends MenuStage {
 
-    private static final List<String> BUTTON_TEXTS_KEYS = ImmutableList.of(TranslationKeys.MENU_BUTTON_PLAY,
-        TranslationKeys.MENU_BUTTON_LEVEL_EDITOR, TranslationKeys.MENU_BUTTON_PREFERENCES,
-        TranslationKeys.MENU_BUTTON_INFORMATION,
-        TranslationKeys.MENU_BUTTON_COMMUNITY);
-    private static final List<String> BUTTON_TEXTS_KEYS_WITHOUT_LEVEL_EDITOR =
+    private static final List<String> BUTTON_TEXTS_KEYS =
         ImmutableList.of(TranslationKeys.MENU_BUTTON_PLAY, TranslationKeys.MENU_BUTTON_PREFERENCES,
-            TranslationKeys.MENU_BUTTON_INFORMATION,
+            TranslationKeys.MENU_BUTTON_EXTRAS, TranslationKeys.MENU_BUTTON_INFORMATION,
             TranslationKeys.MENU_BUTTON_COMMUNITY);
 
     /**
@@ -46,9 +42,9 @@ public class MainMenuStage extends MenuStage {
     public MainMenuStage(@MenuViewport Viewport viewport,
                          @MenuBackgroundCamera OrthographicCamera camera, PlatformInsetsProvider platformInsetsProvider,
                          @MenuBackgroundRenderer MapRenderer mapRenderer, Skin skin,
-                         @VersionProperty String gameVersion, @EnableLevelEditorProperty boolean levelEditorEnabled,
+                         @VersionProperty String gameVersion,
                          LocalizationManager localizationManager) {
-        super(viewport, levelEditorEnabled ? BUTTON_TEXTS_KEYS : BUTTON_TEXTS_KEYS_WITHOUT_LEVEL_EDITOR, camera,
+        super(viewport, BUTTON_TEXTS_KEYS, camera,
             platformInsetsProvider, mapRenderer, skin, localizationManager);
         final Label bottomRightLabel = new Label(String.format("%s %s",
             localizationManager.localizeText(TranslationKeys.MENU_LABEL_VERSION), gameVersion),

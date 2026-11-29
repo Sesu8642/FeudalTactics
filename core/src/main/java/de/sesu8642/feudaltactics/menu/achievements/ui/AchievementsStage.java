@@ -33,7 +33,7 @@ public class AchievementsStage extends SlideStage {
                              Skin skin, ScreenNavigationController screenNavigationController,
                              LocalizationManager localizationManager) {
         super(viewport, Collections.singletonList(achievementsSlide), platformInsetsProvider,
-            screenNavigationController::transitionToMainMenuScreen, camera, skin, localizationManager);
+            screenNavigationController::transitionToExtrasMenuScreen, camera, skin, localizationManager);
         this.achievementsSlide = achievementsSlide;
     }
 }

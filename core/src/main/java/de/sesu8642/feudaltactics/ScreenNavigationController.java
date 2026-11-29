@@ -21,6 +21,7 @@ import de.sesu8642.feudaltactics.menu.campaign.ui.CampaignLevelSelectionScreen;
 import de.sesu8642.feudaltactics.menu.changelog.dagger.ChangelogScreen;
 import de.sesu8642.feudaltactics.menu.common.ui.GameScreen;
 import de.sesu8642.feudaltactics.menu.crashreporting.ui.CrashReportScreen;
+import de.sesu8642.feudaltactics.menu.extras.ui.ExtrasMenuScreen;
 import de.sesu8642.feudaltactics.menu.information.ui.DependencyLicensesScreen;
 import de.sesu8642.feudaltactics.menu.information.ui.InformationMenuPage1Screen;
 import de.sesu8642.feudaltactics.menu.information.ui.InformationMenuPage2Screen;
@@ -63,6 +64,7 @@ public class ScreenNavigationController {
     private final Provider<EditorScreen> editorScreenProvider;
     private final Provider<CrashReportScreen> crashReportScreenProvider;
     private final Provider<CampaignLevelSelectionScreen> campaignLevelSelectionScreenProvider;
+    private final Provider<ExtrasMenuScreen> extrasMenuScreenProvider;
 
     private final GameControllerEventHandler gameLogicEventHandler;
     private final EditorControllerEventHandler editorControllerEventHandler;
@@ -95,7 +97,7 @@ public class ScreenNavigationController {
         @ChangelogScreen Provider<GameScreen> changelogScreenProvider,
         Provider<EditorScreen> editorScreenProvider,
         Provider<CrashReportScreen> crashReportScreenProvider,
-        Provider<CampaignLevelSelectionScreen> campaignLevelSelectionScreenProvider,
+        Provider<CampaignLevelSelectionScreen> campaignLevelSelectionScreenProvider, Provider<ExtrasMenuScreen> extrasMenuScreenProvider,
         GameControllerEventHandler gameLogicEventHandler,
         EditorControllerEventHandler editorControllerEventHandler,
         Provider<EditorScreenEventHandler> editorScreenEventHandlerProvider,
@@ -123,6 +125,7 @@ public class ScreenNavigationController {
         this.editorScreenProvider = editorScreenProvider;
         this.crashReportScreenProvider = crashReportScreenProvider;
         this.campaignLevelSelectionScreenProvider = campaignLevelSelectionScreenProvider;
+        this.extrasMenuScreenProvider = extrasMenuScreenProvider;
         this.gameLogicEventHandler = gameLogicEventHandler;
         this.editorControllerEventHandler = editorControllerEventHandler;
         this.editorScreenEventHandlerProvider = editorScreenEventHandlerProvider;
@@ -256,6 +259,13 @@ public class ScreenNavigationController {
      */
     public void transitionToHistoryAndStatisticsScreen() {
         changeScreen(historyAndStatisticsScreenProvider.get());
+    }
+
+    /**
+     * Transitions to the history and statistics screen.
+     */
+    public void transitionToExtrasMenuScreen() {
+        changeScreen(extrasMenuScreenProvider.get());
     }
 
     private void changeScreen(Screen screen) {

@@ -48,7 +48,7 @@ public class HistoryAndStatisticsStage extends CyclingSlideStage {
             Arrays.asList(historySlide, statisticsSlide),
             BUTTON_TEXTS_KEYS,
             platformInsetsProvider,
-            screenNavigationController::transitionToMainMenuScreen,
+            screenNavigationController::transitionToExtrasMenuScreen,
             camera,
             skin,
             localizationManager);

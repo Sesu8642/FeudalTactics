@@ -37,7 +37,7 @@ public class InformationMenuPage2Screen extends GameScreen {
         buttons.get(2).addListener(new ExceptionLoggingChangeListener(() -> Gdx.net
             .openURI("https://raw.githubusercontent.com/Sesu8642/FeudalTactics/master/privacy_policy.txt")));
         buttons.get(3).addListener(new ExceptionLoggingChangeListener(screenNavigationController::transitionToInformationMenuScreenPage1));
-        buttons.get(4).addListener(new ExceptionLoggingChangeListener(screenNavigationController::transitionToMainMenuScreen));
+        buttons.get(4).addListener(new ExceptionLoggingChangeListener(screenNavigationController::transitionToExtrasMenuScreen));
     }
 
 }

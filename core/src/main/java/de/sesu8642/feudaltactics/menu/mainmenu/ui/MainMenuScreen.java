@@ -44,7 +44,6 @@ public class MainMenuScreen extends GameScreen {
     private final EventBus eventBus;
     private final ScreenNavigationController screenNavigationController;
     private final LocalizationManager localizationManager;
-    private final boolean levelEditorEnabled;
 
     /**
      * Constructor.
@@ -54,15 +53,13 @@ public class MainMenuScreen extends GameScreen {
                           MainMenuStage mainMenuStage, NagPreferencesDao nagPreferencesDao,
                           DialogFactory dialogFactory, EventBus eventBus,
                           ScreenNavigationController screenNavigationController,
-                          LocalizationManager localizationManager,
-                          @EnableLevelEditorProperty boolean levelEditorEnabled) {
+                          LocalizationManager localizationManager) {
         super(camera, viewport, mainMenuStage);
         this.nagPreferencesDao = nagPreferencesDao;
         this.dialogFactory = dialogFactory;
         this.eventBus = eventBus;
         this.screenNavigationController = screenNavigationController;
         this.localizationManager = localizationManager;
-        this.levelEditorEnabled = levelEditorEnabled;
         initUi(mainMenuStage);
     }
 
@@ -78,16 +75,12 @@ public class MainMenuScreen extends GameScreen {
                 screenNavigationController.transitionToPlayMenuScreen();
             }
         }));
-        if (levelEditorEnabled) {
-            // level editor
-            buttons.get(++i).addListener(new ExceptionLoggingChangeListener(() -> {
-                screenNavigationController.transitionToEditorScreen();
-                eventBus.post(new RegenerateMapEvent(null));
-            }));
-        }
         // preferences button
         buttons.get(++i).addListener(new ExceptionLoggingChangeListener(
             screenNavigationController::transitionToPreferencesScreen));
+        // extras button
+        buttons.get(++i).addListener(new ExceptionLoggingChangeListener(
+            screenNavigationController::transitionToExtrasMenuScreen));
         // information button
         buttons.get(++i).addListener(new ExceptionLoggingChangeListener(
             screenNavigationController::transitionToInformationMenuScreenPage1));
