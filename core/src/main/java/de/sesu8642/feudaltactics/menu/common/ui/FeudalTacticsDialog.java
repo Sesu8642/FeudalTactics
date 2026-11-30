@@ -68,7 +68,8 @@ public class FeudalTacticsDialog extends DialogWithButtonGroup {
     public FeudalTacticsDialog addTable(List<List<String>> data) {
         final Table dataTable = new Table();
         final int columnCount = data.isEmpty() ? 0 : data.get(0).size();
-        final float tableWidth = Math.min(DIALOG_LABEL_MAX_WIDTH, Gdx.graphics.getWidth() - 2 * DIALOG_PADDING - columnCount * 10);
+        final float tableWidth = Math.min(DIALOG_LABEL_MAX_WIDTH,
+            Gdx.graphics.getWidth() - 2 * DIALOG_PADDING - columnCount * 10);
         dataTable.defaults().pad(5);
         for (List<String> rowContent : data) {
             for (int columnIndex = 0; columnIndex < rowContent.size(); columnIndex++) {
