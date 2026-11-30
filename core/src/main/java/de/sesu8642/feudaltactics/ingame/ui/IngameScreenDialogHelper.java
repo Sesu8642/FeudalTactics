@@ -228,24 +228,30 @@ public class IngameScreenDialogHelper {
         rows.add(List.of(
             localizationManager.localizeText(TranslationKeys.INGAME_LEADERBOARD_COLUMN_PLAYER),
             localizationManager.localizeText(TranslationKeys.INGAME_LEADERBOARD_COLUMN_CLAIMED_TILES),
-            localizationManager.localizeText(TranslationKeys.INGAME_LEADERBOARD_COLUMN_ARMY_STRENGTH),
-            localizationManager.localizeText(TranslationKeys.INGAME_LEADERBOARD_COLUMN_STATUS)));
+            localizationManager.localizeText(TranslationKeys.INGAME_LEADERBOARD_COLUMN_ARMY_STRENGTH)));
         int rank = 1;
         for (Player player : rankedPlayers) {
             final int playerIndex = player.getPlayerIndex();
             final String playerName = player.getType() == Player.Type.LOCAL_PLAYER
                 ? localizationManager.localizeText(TranslationKeys.INGAME_LEADERBOARD_PLAYER_YOU)
                 : localizationManager.localizeText(TranslationKeys.INGAME_LEADERBOARD_PLAYER_NUMBER, playerIndex + 1);
-            final String status = player.isDefeated()
-                ? localizationManager.localizeText(TranslationKeys.INGAME_LEADERBOARD_STATUS_DEFEATED)
-                : localizationManager.localizeText(TranslationKeys.INGAME_LEADERBOARD_STATUS_ACTIVE);
+            final boolean defeated = player.isDefeated();
+            final String displayedName = defeated ? strikeThrough(playerName) : playerName;
+            final String playerRank = localizationManager.localizeText(
+                TranslationKeys.INGAME_LEADERBOARD_PLAYER_RANK, rank++, displayedName);
             rows.add(List.of(
-                localizationManager.localizeText(TranslationKeys.INGAME_LEADERBOARD_PLAYER_RANK, rank++, playerName),
-                String.valueOf(claimedTilesByPlayer.get(playerIndex)),
-                String.valueOf(armyStrengthByPlayer.get(playerIndex)), status));
+                playerRank,
+                defeated ? "-" : String.valueOf(claimedTilesByPlayer.get(playerIndex)),
+                defeated ? "-" : String.valueOf(armyStrengthByPlayer.get(playerIndex))));
         }
         dialog.addTable(rows);
         dialog.show(stage);
+    }
+
+    private String strikeThrough(String text) {
+        final StringBuilder result = new StringBuilder();
+        text.codePoints().forEach(codePoint -> result.appendCodePoint(codePoint).append('\u0336'));
+        return result.toString();
     }
 
     void showTutorialObjectiveMessage(Stage stage, int newProgress) {
