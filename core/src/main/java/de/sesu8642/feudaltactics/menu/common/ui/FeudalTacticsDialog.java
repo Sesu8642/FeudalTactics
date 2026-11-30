@@ -4,6 +4,7 @@ package de.sesu8642.feudaltactics.menu.common.ui;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.Sprite;
+import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.ui.*;
 import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
 import org.jspecify.annotations.NonNull;
@@ -66,12 +67,18 @@ public class FeudalTacticsDialog extends DialogWithButtonGroup {
      */
     public FeudalTacticsDialog addTable(List<List<String>> data) {
         final Table dataTable = new Table();
+        final int columnCount = data.isEmpty() ? 0 : data.get(0).size();
+        final float tableWidth = Math.min(DIALOG_LABEL_MAX_WIDTH, Gdx.graphics.getWidth() - 2 * DIALOG_PADDING);
         dataTable.defaults().pad(5);
         for (List<String> rowContent : data) {
-            for (String cellContent : rowContent) {
-                final Label responsiveLabel = new Label(cellContent, skin.get(SkinConstants.FONT_OVERLAY,
-                    LabelStyle.class));
-                dataTable.add(responsiveLabel);
+            for (int columnIndex = 0; columnIndex < rowContent.size(); columnIndex++) {
+                final Label responsiveLabel = new Label(rowContent.get(columnIndex),
+                    skin.get(SkinConstants.FONT_OVERLAY, LabelStyle.class));
+                responsiveLabel.setWrap(true);
+                responsiveLabel.setAlignment(columnIndex == 0 ? Align.left : Align.center);
+                final float columnWidth = columnCount == 1 ? tableWidth
+                    : tableWidth * (columnIndex == 0 ? 0.34F : 0.66F / (columnCount - 1));
+                dataTable.add(responsiveLabel).width(columnWidth);
             }
             dataTable.row();
         }
