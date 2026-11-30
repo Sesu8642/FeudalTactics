@@ -83,7 +83,7 @@ public class IngameHudStage extends ResizableResettableStage {
         infoButton.getImage().setColor(skin.getColor(SkinConstants.COLOR_HIGHLIGHT2));
         infoButton.getImageCell().expand().fill();
 
-        statisticsButton = ButtonFactory.createImageButton(SkinConstants.BUTTON_INFO, skin);
+        statisticsButton = ButtonFactory.createImageButton(SkinConstants.BUTTON_STATISTICS, skin);
         statisticsButton.getImage().setColor(skin.getColor(SkinConstants.COLOR_HIGHLIGHT2));
         statisticsButton.getImageCell().expand().fill();
 

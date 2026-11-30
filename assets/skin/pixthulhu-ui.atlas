@@ -91,7 +91,7 @@ button-small
   index: -1
 button-small-pressed
   rotate: false
-  xy: 183, 495
+  xy: 183, 521
   size: 45, 45
   split: 18, 18, 18, 18
   orig: 45, 45
@@ -141,28 +141,28 @@ checkbox-on
   index: -1
 copy
   rotate: false
-  xy: 604, 731
+  xy: 165, 224
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
   index: -1
 copy_pressed
   rotate: false
-  xy: 604, 697
+  xy: 57, 12
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
   index: -1
 copy_pressed_tick
   rotate: false
-  xy: 280, 604
+  xy: 91, 12
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
   index: -1
 copy_tick
   rotate: false
-  xy: 280, 570
+  xy: 604, 731
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
@@ -211,7 +211,7 @@ hand_thumb
   index: -1
 hexagon_character export
   rotate: false
-  xy: 67, 58
+  xy: 171, 354
   size: 48, 43
   orig: 48, 43
   offset: 0, 0
@@ -241,28 +241,28 @@ list
   index: -1
 lock
   rotate: false
-  xy: 278, 536
+  xy: 280, 570
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
   index: -1
 medal
   rotate: false
-  xy: 171, 451
+  xy: 314, 570
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
   index: -1
 paste
   rotate: false
-  xy: 314, 604
+  xy: 604, 697
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
   index: -1
 paste_pressed
   rotate: false
-  xy: 314, 570
+  xy: 280, 604
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
@@ -299,7 +299,7 @@ progress-bar-health-knob
   index: -1
 progress-bar-horizontal
   rotate: false
-  xy: 57, 10
+  xy: 623, 784
   size: 9, 45
   split: 3, 3, 3, 3
   orig: 9, 45
@@ -363,7 +363,7 @@ scrollbar-horizontal-knob
   index: -1
 scrollbar-vertical
   rotate: false
-  xy: 233, 551
+  xy: 183, 498
   size: 43, 21
   split: 17, 17, 9, 9
   pad: 0, 0, 0, 0
@@ -372,7 +372,7 @@ scrollbar-vertical
   index: -1
 scrollbar-vertical-knob
   rotate: false
-  xy: 123, 115
+  xy: 165, 258
   size: 42, 93
   split: 0, 0, 24, 24
   pad: 0, 0, 0, 0
@@ -420,7 +420,7 @@ slider-knob
   index: -1
 slider-vertical
   rotate: false
-  xy: 67, 103
+  xy: 171, 399
   size: 54, 84
   split: 15, 15, 36, 36
   pad: 0, 0, 0, 0
@@ -429,7 +429,7 @@ slider-vertical
   index: -1
 split-pane-horizontal
   rotate: false
-  xy: 171, 372
+  xy: 209, 304
   size: 24, 48
   split: 3, 3, 3, 3
   pad: 0, 0, 0, 0
@@ -438,11 +438,25 @@ split-pane-horizontal
   index: -1
 split-pane-vertical
   rotate: false
-  xy: 183, 595
+  xy: 99, 195
   size: 48, 24
   split: 3, 3, 3, 3
   pad: 0, 0, 0, 0
   orig: 48, 24
+  offset: 0, 0
+  index: -1
+statistics
+  rotate: false
+  xy: 99, 221
+  size: 64, 64
+  orig: 64, 64
+  offset: 0, 0
+  index: -1
+statistics_pressed
+  rotate: false
+  xy: 67, 123
+  size: 64, 64
+  orig: 64, 64
   offset: 0, 0
   index: -1
 textfield
@@ -463,14 +477,14 @@ touchpad
   index: -1
 touchpad-knob
   rotate: false
-  xy: 183, 542
+  xy: 183, 568
   size: 48, 51
   orig: 48, 51
   offset: 0, 0
   index: -1
 trophy
   rotate: false
-  xy: 312, 536
+  xy: 314, 604
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
@@ -491,21 +505,21 @@ undo_pressed
   index: -1
 white
   rotate: false
-  xy: 491, 834
+  xy: 165, 221
   size: 1, 1
   orig: 1, 1
   offset: 0, 0
   index: -1
 white-pixel
   rotate: false
-  xy: 491, 834
+  xy: 165, 221
   size: 1, 1
   orig: 1, 1
   offset: 0, 0
   index: -1
 window
   rotate: false
-  xy: 171, 422
+  xy: 149, 192
   size: 27, 27
   split: 9, 9, 9, 9
   orig: 27, 27
@@ -513,7 +527,7 @@ window
   index: -1
 window-round
   rotate: false
-  xy: 99, 210
+  xy: 67, 46
   size: 60, 75
   split: 18, 18, 18, 18
   pad: 29, 29, 36, 37
