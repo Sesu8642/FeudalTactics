@@ -152,55 +152,6 @@ construo {
   name.set(appName)
   // human-readable name, used for example in the `.app` name for macOS
   humanName.set(appName)
-  // Optional, defaults to project version property
-  version.set("$projectVersion")
-
-  targets.configure {
-    register("linuxX64", Target.Linux) {
-      architecture.set(Target.Architecture.X86_64)
-      jdkUrl.set("https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.19%2B10/OpenJDK17U-jdk_x64_linux_hotspot_17.0.19_10.tar.gz")
-      // Linux does not currently have a way to set the icon on the executable
-    }
-    register("macM1", Target.MacOs) {
-      architecture.set(Target.Architecture.AARCH64)
-      jdkUrl.set("https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.19%2B10/OpenJDK17U-jdk_aarch64_mac_hotspot_17.0.19_10.tar.gz")
-      // macOS needs an identifier
-      identifier.set("de.sesu8642.feudaltactics." + appName)
-      // Optional: icon for macOS, as an ICNS file
-      //macIcon.set(project.file("icons/logo.icns"))
-    }
-    register("macX64", Target.MacOs) {
-      architecture.set(Target.Architecture.X86_64)
-      jdkUrl.set("https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.19%2B10/OpenJDK17U-jdk_x64_mac_hotspot_17.0.19_10.tar.gz")
-      // macOS needs an identifier
-      identifier.set("de.sesu8642.feudaltactics." + appName)
-      // Optional: icon for macOS, as an ICNS file
-      //macIcon.set(project.file("icons/logo.icns"))
-    }
-    register("winX64", Target.Windows) {
-      architecture.set(Target.Architecture.X86_64)
-      // Optional: icon for Windows, as a PNG
-      icon.set(project.file("../assets/square_logo_64.png"))
-      jdkUrl.set("https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.16%2B8/OpenJDK17U-jdk_x64_windows_hotspot_17.0.16_8.zip")
-      // Uncomment the next line to show a console when the game runs, to print messages.
-      //useConsole.set(true)
-    }
-  }
-
-  // custom Feudal Tactics block:
-  jlink {
-    // guessing doesnt work because jdeps returns "JDK removed internal API/sun.misc" and also misses the other required ones
-    guessModulesFromJar.set(false)
-    modules.addAll("jdk.unsupported", "java.logging", "java.desktop")
-  }
-
-}
-
-construo {
-  // name of the executable
-  name.set(appName)
-  // human-readable name, used for example in the `.app` name for macOS
-  humanName.set(appName)
   jlink {
     guessModulesFromJar.set(false)
     // You may need to add more modules, as needed.
@@ -245,7 +196,7 @@ construo {
     register("winX64", Target.Windows) {
       architecture.set(Target.Architecture.X86_64)
       // Optional: icon for Windows, as a PNG
-      icon.set(project.file("icons/logo.png"))
+      icon.set(project.file("../assets/square_logo_64.png"))
 // You can use the JetBrains Runtime SDK for Java 25 if you need newer language features.
 // This needs you to build using Java 25 as the JDK Gradle uses.
 //      jdkUrl.set("https://cache-redirector.jetbrains.com/intellij-jbr/jbrsdk-25.0.5.1-windows-x64-b635.102.zip")
